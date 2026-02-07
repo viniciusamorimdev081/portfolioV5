@@ -1,0 +1,28 @@
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  background: rgb(17 17 17 / 0.5);
+  color: white;
+  padding: 20px 0;
+  border-top: 1px solid rgba(26, 129, 6, 0.521);
+  border-bottom: 1px solid rgba(26, 129, 6, 0.521);
+}
+
+.marquee-content {
+  display: flex;
+  width: max-content;
+  animation: scroll-js linear infinite;
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding-right: 25px; /* Espaço entre as repetições */
+  flex-shrink: 0;
+}
+
+@keyframes scroll-js {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); } 
+}

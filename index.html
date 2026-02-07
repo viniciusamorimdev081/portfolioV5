@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio | Landing Pages de Alta Conversão</title>
+    <meta name="description" content="Especialista em Páginas de Vendas e Captura que convertem.">
+    
+    <!-- Google Fonts: Inter e Outfit para visual moderno -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN para estilização rápida e responsiva) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configurações Personalizadas do Tailwind para imitar a referência -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            green: '#00E36B', // O verde neon da Kiwify/Referência
+                            dark: '#050505',
+                            card: '#111111',
+                            light: '#F5F5F7'
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(0, 227, 107, 0.4)',
+                        'neon-hover': '0 0 30px rgba(0, 227, 107, 0.6)',
+                    },
+                    backgroundImage: {
+                        'hero-gradient': 'radial-gradient(circle at center, rgba(0, 227, 107, 0.15) 0%, rgba(5, 5, 5, 0) 70%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos adicionais para detalhes finos */
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #00E36B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(17, 17, 17, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animação suave de flutuar para elementos 3D */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00E36B;
+        }
+    </style>
+
+    <!--css do scrol latareal con infos-->
+    <link rel="stylesheet" href="scrolLAteral.css">
+</head>
+<body class="antialiased">
+
+    <!-- Header / Navbar -->
+    <header class="fixed w-full top-0 z-50 transition-all duration-300 bg-brand-dark/90 backdrop-blur-md border-b border-white/5" id="navbar">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-display font-bold flex items-center gap-2">
+                <span class="text-brand-green">Vinícius</span>Amorim<span class="w-2 h-2 rounded-full bg-brand-green mt-1"></span>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#hero" class="hover:text-brand-green transition-colors">Início</a>
+                <a href="#servicos" class="hover:text-brand-green transition-colors">Serviços</a>
+                <a href="#portfolio" class="hover:text-brand-green transition-colors">Projetos</a>
+                <a href="#sobre" class="hover:text-brand-green transition-colors">Sobre</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <a href="https://wa.me/5515996185655?text=Eu%20quero%20uma%20pagina%20que%20converte" class="hidden md:flex items-center gap-2 bg-brand-green text-brand-dark px-6 py-2.5 rounded-full font-bold hover:bg-white hover:shadow-neon transition-all duration-300 transform hover:-translate-y-0.5 text-sm">
+                Solicitar Orçamento <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-white">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <!-- Corrigido: z-index aumentado para 100 para cobrir o header e layout flex corrigido -->
+        <div id="mobile-menu" class="fixed inset-0 bg-black z-[100] hidden flex-col items-center justify-center gap-8 md:hidden">
+            <button class="absolute top-6 right-6 text-white hover:text-brand-green transition-colors" onclick="toggleMenu()">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <a href="#hero" onclick="toggleMenu()" class="text-2xl font-bold hover:text-brand-green transition-colors">Início</a>
+            <a href="#servicos" onclick="toggleMenu()" class="text-2xl font-bold hover:text-brand-green transition-colors">Serviços</a>
+            <a href="#portfolio" onclick="toggleMenu()" class="text-2xl font-bold hover:text-brand-green transition-colors">Projetos</a>
+            <a href="#contato" onclick="toggleMenu()" class="text-brand-green text-2xl font-bold border border-brand-green px-6 py-3 rounded-full hover:bg-brand-green hover:text-black transition-all">Fazer Orçamento</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Glow Effects -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-green/20 rounded-full blur-[120px] -z-10"></div>
+        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-brand-green/10 rounded-full blur-[100px] -z-10"></div>
+
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Texto Hero -->
+            <div class="space-y-6 animate-fade-in-up">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-green/30 bg-brand-green/10 text-brand-green text-xs font-bold tracking-wider uppercase">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-green opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-green"></span>
+                    </span>
+                    Disponível para novos projetos
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-display font-bold leading-tight">
+                    Páginas que <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-green to-white">Vendem Por Você.</span>
+                </h1>
+                
+                <p class="text-gray-400 text-lg md:text-xl max-w-lg leading-relaxed">
+                    Transformo visitantes em clientes com design estratégico. Landing Pages e Páginas de Vendas de alta conversão para o seu negócio digital.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#portfolio" class="bg-brand-green text-brand-dark px-8 py-4 rounded-lg font-bold text-center hover:bg-white hover:shadow-neon transition-all duration-300">
+                        Ver Portfolio
+                    </a>
+                    <a href="https://wa.me/5515996185655?text=Eu%20quero%20uma%20pagina%20que%20converte" class="px-8 py-4 rounded-lg font-bold text-center border border-white/20 hover:border-brand-green hover:text-brand-green transition-all duration-300 flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Falar no WhatsApp
+                    </a>
+                </div>
+
+                <div class="pt-8 flex items-center gap-4 text-sm text-gray-500">
+                    <div class="flex -space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-gray-800 border-2 border-black flex items-center justify-center text-xs">🚀</div>
+                        <div class="w-10 h-10 rounded-full bg-gray-700 border-2 border-black flex items-center justify-center text-xs">💰</div>
+                        <div class="w-10 h-10 rounded-full bg-gray-600 border-2 border-black flex items-center justify-center text-xs">📈</div>
+                    </div>
+                    <p>Focado em ROI e Performance</p>
+                </div>
+            </div>
+
+            <!-- Imagem/Mockup Visual -->
+            <div class="relative hidden md:block h-full min-h-[500px]">
+                <!-- Abstract Representation of High Tech Screens -->
+                <div class="absolute top-10 right-0 w-3/4 h-[400px] bg-gradient-to-br from-gray-800 to-black rounded-2xl border border-white/10 shadow-2xl transform rotate-6 z-10 animate-float">
+                    <div class="p-4 border-b border-white/5 flex gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <div class="p-8 flex flex-col items-center justify-center h-full opacity-30">
+                        <i data-lucide="layout" class="w-24 h-24 text-white"></i>
+                        <span class="mt-4 font-mono text-brand-green">Sales_Page_V1.html</span>
+                    </div>
+                </div>
+
+                <div class="absolute top-20 right-20 w-3/4 h-[400px] bg-brand-card rounded-2xl border border-brand-green/30 shadow-[0_0_40px_rgba(0,227,107,0.15)] transform -rotate-3 z-20 animate-float" style="animation-delay: 1s;">
+                     <div class="h-full w-full relative overflow-hidden rounded-2xl">
+                         <!-- Mock Content -->
+                         <div class="absolute inset-0 bg-gradient-to-b from-transparent via-brand-dark/50 to-brand-dark z-10"></div>
+                         <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop" class="w-full h-full object-cover opacity-50" alt="Dashboard">
+                         <div class="absolute bottom-8 left-8 z-20">
+                             <div class="bg-brand-green text-brand-dark px-4 py-1 rounded text-xs font-bold w-max mb-2">+127% Conversão</div>
+                             <h3 class="text-2xl font-bold text-white">Design Otimizado</h3>
+                         </div>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--scrol lateral con infos-->
+    <section>
+        <div class="marquee" id="marquee">
+            <div class="marquee-content" id="marquee-content">
+                <div class="marquee-item">
+                    <span>Site Otimizado</span>
+                    <img src="img/iconSite.png" width="20">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee / Faixa de Confiança (Tecnologias) -->
+    <div class="border-y border-white/5 bg-brand-card/50 py-8 overflow-hidden relative">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-gray-500 text-sm uppercase tracking-widest mb-6 font-bold">Tecnologias que domino</p>
+            <div class="flex flex-wrap justify-center gap-8 md:gap-24 opacity-80">
+                <!-- Tech Stack -->
+                <div class="flex flex-col items-center gap-2 group cursor-default">
+                    <i data-lucide="code-2" class="w-8 h-8 text-brand-green group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xl font-bold font-display text-white">HTML5</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group cursor-default">
+                    <i data-lucide="palette" class="w-8 h-8 text-brand-green group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xl font-bold font-display text-white">CSS3</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group cursor-default">
+                    <i data-lucide="file-code" class="w-8 h-8 text-brand-green group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xl font-bold font-display text-white">JavaScript</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Serviços (Estilo Card Escuro) -->
+    <section id="servicos" class="py-24 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-display font-bold mb-4">O que eu <span class="text-brand-green">entrego</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Não é apenas design bonito. É estrutura psicológica e visual criada para vender seu infoproduto ou serviço.</p>
+            </div>
+
+            <!-- Grid Atualizado para 3 colunas para acomodar VSL -->
+            <div class="grid md:grid-cols-3 gap-8 mx-auto">
+                <!-- Card 1: Página de Vendas -->
+                <div class="group p-8 rounded-2xl bg-brand-card border border-white/5 hover:border-brand-green transition-all duration-300 hover:shadow-neon relative overflow-hidden flex flex-col">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i data-lucide="shopping-cart" class="w-32 h-32 text-brand-green"></i>
+                    </div>
+                    <div class="w-12 h-12 bg-brand-green/10 rounded-lg flex items-center justify-center mb-6 text-brand-green">
+                        <i data-lucide="dollar-sign" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Página de Vendas</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed flex-grow">
+                        Estrutura completa para lançamentos ou perpétuo. Copy visual, quebra de objeções e prova social.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-300 mb-8">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green"></i> Carregamento ultrarrápido</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green"></i> Otimizada para Mobile</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green"></i> Integração com Pixel</li>
+                    </ul>
+                    <a href="#contato" class="inline-block text-brand-green font-bold hover:underline">Solicitar Orçamento &rarr;</a>
+                </div>
+
+                <!-- Card 2: Página de Captura -->
+                <div class="group p-8 rounded-2xl bg-brand-card border border-white/5 hover:border-brand-green transition-all duration-300 hover:shadow-neon relative overflow-hidden flex flex-col">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i data-lucide="magnet" class="w-32 h-32 text-brand-green"></i>
+                    </div>
+                    <div class="w-12 h-12 bg-brand-green/10 rounded-lg flex items-center justify-center mb-6 text-brand-green">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Página de Captura</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed flex-grow">
+                        Focada em uma única ação: o lead. Design limpo, objetivo e atraente para aumentar sua base.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-300 mb-8">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green"></i> Alta taxa de conversão</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green"></i> Design focado no form</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green"></i> Página de Obrigado</li>
+                    </ul>
+                    <a href="#contato" class="inline-block text-brand-green font-bold hover:underline">Solicitar Orçamento &rarr;</a>
+                </div>
+
+                <!-- Card 3: Página VSL (NOVO) -->
+                <div class="group p-8 rounded-2xl bg-brand-card border border-white/5 hover:border-brand-green transition-all duration-300 hover:shadow-neon relative overflow-hidden flex flex-col">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i data-lucide="play-circle" class="w-32 h-32 text-brand-green"></i>
+                    </div>
+                    <div class="w-12 h-12 bg-brand-green/10 rounded-lg flex items-center justify-center mb-6 text-brand-green">
+                        <i data-lucide="play" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Página VSL</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed flex-grow">
+                        Focada em vídeo de alta conversão. Design minimalista que elimina distrações e foca no play.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-300 mb-8">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green"></i> Delay no botão de compra</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green"></i> Headline impactante</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green"></i> Estrutura anti-distração</li>
+                    </ul>
+                    <a href="#contato" class="inline-block text-brand-green font-bold hover:underline">Solicitar Orçamento &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section (Estilo "Claro" ou Alto Contraste para destacar os trabalhos) -->
+    <!-- Inspirado na seção branca da imagem de referência, mas mantendo o tema escuro/cinza para consistência do modo dark -->
+    <section id="portfolio" class="py-24 bg-white/5 relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <span class="text-brand-green font-bold tracking-wider text-sm uppercase">Portfólio Selecionado</span>
+                    <h2 class="text-3xl md:text-4xl font-display font-bold mt-2">Últimos <span class="text-white">Projetos</span></h2>
+                </div>
+                <a href="#contato" class="hidden md:flex text-sm font-bold border-b border-brand-green pb-1 hover:text-brand-green transition-colors">
+                    Quero um projeto assim
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Projeto 1 -->
+                <div id="projetoAdvPro" class="group relative rounded-xl overflow-hidden cursor-pointer">
+                    <div class="aspect-[3/4] bg-gray-800 relative">
+                         <!-- Placeholder Image -->
+                         <img src="img/advpro.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Projeto Vendas">
+                         <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                             <div class="text-center p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                 <h4 class="text-xl font-bold text-white mb-2">AdvPro</h4>
+                                 <p class="text-brand-green text-sm font-bold">Página de Vendas</p>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 1 -->
+                <div id="projetoNext" class="group relative rounded-xl overflow-hidden cursor-pointer">
+                    <div class="aspect-[3/4] bg-gray-800 relative">
+                         <!-- Placeholder Image -->
+                         <img src="img/next.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Projeto Vendas">
+                         <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                             <div class="text-center p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                 <h4 class="text-xl font-bold text-white mb-2">Agência de Advogado</h4>
+                                 <p class="text-brand-green text-sm font-bold">Página de Vendas</p>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 1 -->
+                <div id="projetoAlanna" class="group relative rounded-xl overflow-hidden cursor-pointer">
+                    <div class="aspect-[3/4] bg-gray-800 relative">
+                         <!-- Placeholder Image -->
+                         <img src="img/alanna.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Projeto Vendas">
+                         <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                             <div class="text-center p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                 <h4 class="text-xl font-bold text-white mb-2">Jornada lota agenda</h4>
+                                 <p class="text-brand-green text-sm font-bold">Página de Vendas</p>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 2 -->
+                <div id="projetoViniciusRibeiro" class="group relative rounded-xl overflow-hidden cursor-pointer">
+                    <div class="aspect-[3/4] bg-gray-800 relative">
+                         <img src="img/viniRibeiro.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Projeto Captura">
+                         <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                             <div class="text-center p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                 <h4 class="text-xl font-bold text-white mb-2">Projeto Urbano</h4>
+                                 <p class="text-brand-green text-sm font-bold">Landing Page</p>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 3 -->
+                <div id="projetoMario" class="group relative rounded-xl overflow-hidden cursor-pointer">
+                    <div class="aspect-[3/4] bg-gray-800 relative">
+                         <img src="img/mario.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Projeto Ebook">
+                         <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                             <div class="text-center p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                 <h4 class="text-xl font-bold text-white mb-2">Representação M.J.M</h4>
+                                 <p class="text-brand-green text-sm font-bold">Página VSL</p>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 4 -->
+                <div id="sempreApp" class="group relative rounded-xl overflow-hidden cursor-pointer">
+                    <div class="aspect-[3/4] bg-gray-800 relative">
+                         <img src="img/sempreApp.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Projeto Ebook">
+                         <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                             <div class="text-center p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                 <h4 class="text-xl font-bold text-white mb-2">SempreApp</h4>
+                                 <p class="text-brand-green text-sm font-bold">Página de Agendamentos</p>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 5 -->
+                <div id="projetoVslMario" class="group relative rounded-xl overflow-hidden cursor-pointer">
+                    <div class="aspect-[3/4] bg-gray-800 relative">
+                         <img src="img/vsl.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Projeto Ebook">
+                         <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                             <div class="text-center p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                 <h4 class="text-xl font-bold text-white mb-2">VSL M.J.M</h4>
+                                 <p class="text-brand-green text-sm font-bold">Página VSL</p>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center md:hidden">
+                 <a href="#contato" class="text-sm font-bold border-b border-brand-green pb-1 text-white">
+                    Quero um projeto assim
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section "Why Me" (Diferenciais) -->
+    <section class="py-24 bg-brand-light text-brand-dark">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-display font-bold mb-6">Não deixe dinheiro na mesa com páginas amadoras.</h2>
+                    <p class="text-gray-600 mb-6 text-lg">
+                        O mercado digital não perdoa amadorismo. Se a sua página não passa credibilidade nos primeiros 3 segundos, você perdeu a venda.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-green flex-shrink-0 flex items-center justify-center text-white">
+                                <i data-lucide="zap" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl">Velocidade Extrema</h4>
+                                <p class="text-gray-600">Páginas otimizadas que carregam instantaneamente.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-black flex-shrink-0 flex items-center justify-center text-white">
+                                <i data-lucide="smartphone" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-xl">Mobile First</h4>
+                                <p class="text-gray-600">Design pensado 100% para a tela do celular, onde a venda acontece.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute inset-0 bg-brand-green rounded-2xl transform rotate-3 translate-x-4 translate-y-4"></div>
+                    <div class="relative bg-white p-8 rounded-2xl shadow-xl border border-gray-200">
+                        <h3 class="text-2xl font-bold mb-4">O que está incluso?</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                <span class="font-medium">Design Exclusivo</span>
+                                <i data-lucide="check-circle" class="text-green-500 w-5 h-5"></i>
+                            </li>
+                            <li class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                <span class="font-medium">Copywriting Visual</span>
+                                <i data-lucide="check-circle" class="text-green-500 w-5 h-5"></i>
+                            </li>
+                            <li class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                <span class="font-medium">Configuração de Domínio</span>
+                                <i data-lucide="check-circle" class="text-green-500 w-5 h-5"></i>
+                            </li>
+                            <li class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                <span class="font-medium">Instalação de Pixel</span>
+                                <i data-lucide="check-circle" class="text-green-500 w-5 h-5"></i>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final / Contato -->
+    <section id="contato" class="py-24 relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h2 class="text-4xl md:text-5xl font-display font-bold mb-6">Pronto para <span class="text-brand-green">Escalar?</span></h2>
+            <p class="text-gray-400 max-w-xl mx-auto mb-10 text-lg">
+                Preencha o formulário ou me chame no WhatsApp para discutirmos a estratégia do seu próximo lançamento.
+            </p>
+
+            <div class="max-w-md mx-auto bg-brand-card border border-white/10 p-8 rounded-2xl shadow-2xl">
+                <form class="space-y-4" onsubmit="event.preventDefault();">
+                    <div>
+                        <input type="text" placeholder="Seu Nome" class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green transition-all">
+                    </div>
+                    <div>
+                        <input type="email" placeholder="Seu E-mail" class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green transition-all">
+                    </div>
+                    <div>
+                        <select class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green transition-all appearance-none">
+                            <option>Selecione o Serviço</option>
+                            <option>Página de Vendas</option>
+                            <option>Página de Captura</option>
+                            <option>Página VSL</option>
+                            <option>Lançamento Completo</option>
+                        </select>
+                    </div>
+                    <button id="btnForm" class="w-full bg-brand-green text-brand-dark font-bold py-4 rounded-lg hover:bg-white transition-colors duration-300">
+                        Solicitar Orçamento
+                    </button>
+                </form>
+
+                <div class="mt-6 flex items-center justify-center gap-2 text-sm text-gray-500">
+                    <div class="h-px bg-white/10 flex-1"></div>
+                    <span>ou</span>
+                    <div class="h-px bg-white/10 flex-1"></div>
+                </div>
+
+                <a href="https://wa.me/5515996185655?text=Eu%20quero%20uma%20pagina%20que%20converte" class="mt-6 flex items-center justify-center gap-2 w-full border border-green-500/30 text-green-500 font-bold py-3 rounded-lg hover:bg-green-500/10 transition-all">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    Chamar no WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- Background glow bottom -->
+        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full max-w-3xl h-64 bg-brand-green/10 blur-[100px] -z-10"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12 bg-black">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-2xl font-display font-bold flex items-center gap-2">
+                <span class="text-white">Vinícius</span>Amorim<span class="text-brand-green">.</span>
+            </div>
+            <div class="text-gray-500 text-sm">
+                &copy; 2024 Todos os direitos reservados.
+            </div>
+            <div class="flex gap-6">
+                <a href="https://www.instagram.com/o.viniciusamorim/" class="text-gray-400 hover:text-brand-green transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#" class="text-gray-400 hover:text-brand-green transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                <a href="#" class="text-gray-400 hover:text-brand-green transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializa os ícones Lucide
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+            
+            // Impede rolagem quando menu está aberto
+            document.body.style.overflow = menu.classList.contains('hidden') ? 'auto' : 'hidden';
+        }
+
+        // Header Background on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg');
+                header.classList.add('bg-brand-dark/95');
+            } else {
+                header.classList.remove('shadow-lg');
+                header.classList.remove('bg-brand-dark/90');
+            }
+        });
+
+        //DIRECIONAMENTO PORTFOLIO
+
+        //projeto ADVpro
+        const projetoAdvPro = document.querySelector('#projetoAdvPro');
+        projetoAdvPro.addEventListener('click', () => {
+            window.location = 'https://viniciusamorimdev081.github.io/advpro/'
+        })
+        //projeto next
+        const projetoNext = document.querySelector('#projetoNext');
+        projetoNext.addEventListener('click', () => {
+            window.location = 'https://viniciusamorimdev081.github.io/suamarca/'
+        })
+
+        //projeto alanna
+        const projetoAlanna = document.querySelector('#projetoAlanna');
+        projetoAlanna.addEventListener('click', () => {
+            window.location = 'https://viniciusamorimdev081.github.io/projetoAlanna/';
+        });
+
+        //projeto vinicius ribeiro
+        const projetoViniciusRibeiro = document.querySelector('#projetoViniciusRibeiro');
+        projetoViniciusRibeiro.addEventListener('click', () => {
+            window.location = 'https://viniciusamorimdev081.github.io/viniciusRibeiro/';
+        });
+
+        //projeto Mario M J
+        const projetoMario = document.querySelector('#projetoMario');
+        projetoMario.addEventListener('click', () => {
+            window.location = 'https://viniciusamorimdev081.github.io/projetoMario/';
+        });
+
+        //projeto sempreApp
+        const sempreApp = document.querySelector('#sempreApp');
+        sempreApp.addEventListener('click', () => {
+            window.location = 'https://viniciusamorimdev081.github.io/sempreAppv3/';
+        });
+
+        //projeto VSL Mario
+        const projetoVslMario = document.querySelector('#projetoVslMario');
+        projetoVslMario.addEventListener('click', () => {
+            window.location = 'https://viniciusamorimdev081.github.io/VslMario/';
+        });
+
+        //evento brn form
+        const btnForm = document.querySelector('#btnForm');
+        btnForm.addEventListener('click', () => {
+            window.location = 'https://wa.me/5515996185655?text=Eu%20quero%20uma%20pagina%20que%20converte'
+        })
+
+
+
+    </script>
+
+    <!--script com scrol lateral com infos-->
+    <script src="scrolLAteral.js"></script>
+</body>
+</html>
